@@ -6,18 +6,18 @@ const builds = [
     "id": "windows",
     "name": "Windows",
     "title": "RipStream for Windows",
-    "description": "Save videos and audio or back up a playlist. The setup wizard downloads up to 188 MB of media tools from their publishers during installation.",
+    "description": "This update fixes failed update checks in 1.6.3. The setup wizard downloads up to 188 MB of media tools from their publishers during installation.",
     "steps": [
       "Verify the EXE before running it. This preview is unsigned and requires .NET Framework 4.8. Keep your previous copy until you’ve tried the new one.",
-      "Close RipStream and open <strong>RipStream-Setup-1.6.3-x64.exe</strong>. Review the tool downloads, then choose <strong>Install</strong> while connected to the internet.",
+      "Close RipStream and open <strong>RipStream-Setup-1.6.4-x64.exe</strong>. Review the tool downloads, then choose <strong>Install</strong> while connected to the internet.",
       "Open <strong>RipStream</strong> from Start. Try the included sample or paste a video link. Press <strong>F1</strong> to enable browser links."
     ],
     "format": "EXE",
-    "version": "1.6.3 · Windows 10/11 x64 · 5.8 MB",
+    "version": "1.6.4 · Windows 10/11 x64 · 5.8 MB",
     "badge": "Preview",
-    "tag": "windows-2026.12.15",
-    "filename": "RipStream-Setup-1.6.3-x64.exe",
-    "sha256": "9167836c8fe014178788aa494887c70e30afec20228cdd9f6488aa42fe94b0a7"
+    "tag": "windows-2026.12.15-r2",
+    "filename": "RipStream-Setup-1.6.4-x64.exe",
+    "sha256": "a543784fd22e898fed0a7f54590112eb7721279624ebdb510e38b2d14c271a4c"
   },
   {
     "id": "macos",
