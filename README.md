@@ -6,10 +6,10 @@
 
 ## Choose your device
 
-**[Windows](https://reliant2099.github.io/RipStream-Site/#windows) and [Android](https://reliant2099.github.io/RipStream-Site/#android) are available as source code only.** Choose a platform for its build guide.
+Download a preview without signing in. [Verify its checksum](https://reliant2099.github.io/RipStream-Site/#checksums) before opening the file.
 
-Download these previews without signing in and [verify each file](https://reliant2099.github.io/RipStream-Site/#checksums) before opening it.
-
+- [Windows](https://reliant2099.github.io/RipStream-Site/#windows) · Per-user setup for Windows 10/11 x64. This unsigned preview downloads up to 188 MB of media tools directly from their publishers.
+- [Android](https://reliant2099.github.io/RipStream-Site/#android) · Android 10+ ARM64 source guide.
 - [Mac](https://reliant2099.github.io/RipStream-Site/#macos) · Export a local recording as M4A or MP4 on macOS 13 or later. The DMG supports Apple silicon and Intel. The app is unnotarized.
 - [Linux](https://reliant2099.github.io/RipStream-Site/#linux) · Convert local files to MP3 or MP4 on Ubuntu 24.04 LTS x86-64.
 - [Browser extension](https://reliant2099.github.io/RipStream-Site/#extension) · Send a video or playlist link to RipStream for Windows.

@@ -5,15 +5,19 @@ const builds = [
   {
     "id": "windows",
     "name": "Windows",
-    "guide": "https://github.com/Reliant2099/RipStream/blob/master/Source/Windows/README.md",
-    "requirements": "Windows 10 or 11 x64 · .NET Framework 4.8",
     "title": "RipStream for Windows",
-    "description": "Back up your YouTube uploads, add a Reel to a slideshow, or pull the audio from an interview for your next production.",
+    "description": "Save videos and audio or back up a playlist. The setup wizard downloads up to 188 MB of media tools from their publishers during installation.",
     "steps": [
-      "Clone the <a href=\"https://github.com/Reliant2099/RipStream\">RipStream repository</a> to a short path on your Windows PC.",
-      "Open PowerShell in <code>Source/Windows</code> and run <code>.\\build.ps1</code>. The media tools are separate from the source code.",
-      "Follow the Windows guide to set up the tools and test a sample before opening <strong>RipStream.exe</strong>."
-    ]
+      "Verify the EXE before running it. This preview is unsigned and requires .NET Framework 4.8. Keep your previous copy until you’ve tried the new one.",
+      "Close RipStream and open <strong>RipStream-Setup-1.6.3-x64.exe</strong>. Review the tool downloads, then choose <strong>Install</strong> while connected to the internet.",
+      "Open <strong>RipStream</strong> from Start. Try the included sample or paste a video link. Press <strong>F1</strong> to enable browser links."
+    ],
+    "format": "EXE",
+    "version": "1.6.3 · Windows 10/11 x64 · 5.8 MB",
+    "badge": "Preview",
+    "tag": "windows-2026.12.15",
+    "filename": "RipStream-Setup-1.6.3-x64.exe",
+    "sha256": "9167836c8fe014178788aa494887c70e30afec20228cdd9f6488aa42fe94b0a7"
   },
   {
     "id": "macos",
@@ -47,8 +51,8 @@ const builds = [
   {
     "id": "extension",
     "name": "Extension",
-    "tag": "browser-1.1.0",
-    "version": "1.1.0 · Requires RipStream for Windows · 48 KB",
+    "tag": "browser-1.1.1",
+    "version": "1.1.1 · Requires RipStream for Windows · 49 KB",
     "title": "Open in RipStream",
     "description": "Send a video or playlist from Brave, Chrome, Edge, or Firefox to RipStream for Windows. Review the link before you download.",
     "format": "ZIP",
@@ -57,8 +61,8 @@ const builds = [
       "In Chromium browsers, open Extensions, enable <strong>Developer mode</strong> and <strong>Load unpacked</strong> from the <strong>Brave</strong> folder. For Firefox 140+, go to <code>about:debugging#/runtime/this-firefox</code> and load <strong>Firefox/manifest.json</strong> as a temporary add-on after each restart.",
       "On a supported video page, choose <strong>Open in RipStream</strong>. Confirm the prompt and review the link in Windows."
     ],
-    "filename": "RipStream-Browser-1.1.0.zip",
-    "sha256": "1acc7988828f64de8bcf36e1a1e758924dcc2e6bee6740790ecd31dc022abe7f"
+    "filename": "RipStream-Browser-1.1.1.zip",
+    "sha256": "94246b36529af33d9cb47db9c52950011888b8bc4e08f508870f27c04301fffe"
   },
   {
     "id": "linux",
