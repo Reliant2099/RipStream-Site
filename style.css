@@ -1,179 +1,213 @@
 :root {
-  color-scheme: dark;
-  --bg: #0d1116;
-  --text: #f7f9fb;
-  --muted: #c0c9d5;
-  --mint: #79efc5;
-  --rule: #46505a;
-  --edge: clamp(26px, 5vw, 84px);
-  font: 17px/1.5 "Segoe UI", system-ui, -apple-system, sans-serif;
-  color: var(--text);
-  background: var(--bg);
+  color-scheme:dark;
+  --bg:#0e131b;
+  --hero:#020914;
+  --panel:#161c25;
+  --text:#f6f8ff;
+  --muted:#bdcadc;
+  --mint:#76f1c5;
+  --rule:#475361;
+  --edge:max(5%, (100% - 1200px) / 2);
+  font:clamp(16px,1.4vw,18px)/1.5 "Segoe UI",system-ui,-apple-system,sans-serif;
+  color:var(--text);
+  background:var(--bg);
 }
 * {box-sizing:border-box}
-body {margin:0}
-.page {overflow-x:clip}
-.wrap {width:min(1192px, 100% - var(--edge) * 2); margin-inline:auto}
-a {color:inherit; text-underline-offset:.21em; text-decoration-thickness:1px}
-a:hover, button:hover, summary:hover {color:var(--mint)}
-button {font:inherit; border:0; background:none; color:inherit; cursor:pointer; padding:0}
-a:focus-visible, button:focus-visible, summary:focus-visible, [tabindex]:focus-visible {
-  outline:3px solid #b6a6ff; outline-offset:4px; border-radius:4px;
-}
-svg {fill:currentColor; width:1.35em; height:1.35em; flex:none}
-header {border-bottom:1px solid var(--rule)}
-nav, .brand, nav button, .actions, .cta, h3, footer, .gallery-head, .gallery-controls, .invite {
+body, h1, h2, h3, p {margin:0}
+.wrap {margin-inline:var(--edge)}
+a {color:inherit; text-underline-offset:.22em; text-decoration-thickness:1px}
+button {font:inherit; color:inherit; background:none; padding:0; border:0; cursor:pointer}
+button:hover, a:hover, summary:hover {color:var(--mint)}
+:focus-visible {outline:3px solid #b6a6ff; outline-offset:4px; border-radius:4px}
+svg {width:1.3em; height:1.3em; flex:none; fill:currentColor}
+h1, h2, h3 {text-wrap:balance; line-height:1.15; font-weight:700; letter-spacing:-.035em}
+h2 {font-size:clamp(32px,3.3vw,42px)}
+h3 {font-size:clamp(26px,2.9vw,34px)}
+nav, .brand, .actions, .cta, .outline, .invite, .section-head, .more,
+footer, .gallery-head, .gallery-controls, .gallery-controls button {
   display:flex; align-items:center;
 }
-nav {min-height:82px; gap:clamp(25px,3vw,48px); font-weight:600}
-nav a, .brand, .cta {text-decoration:none}
-nav button {gap:10px}
-.brand {font-size:34px; line-height:1; font-weight:780; letter-spacing:-1.55px; gap:12px; margin-right:auto}
-.hero {display:grid; grid-template-columns:45% 55%; align-items:center; padding:3.5% 0 3.7%; isolation:isolate}
-.intro {z-index:1; padding-bottom:3%}
-h1,h2,h3,p {margin:0}
-h1, h2, h3 {text-wrap:balance; line-height:1.09; font-weight:750; letter-spacing:-.04em}
-h1 {font-size:clamp(40px,6.28vw,84px); line-height:1.01; letter-spacing:-.046em; font-weight:750}
+nav a, .brand, .cta, .more, .invite {text-decoration:none}
+header {background:var(--hero)}
+nav {min-height:clamp(70px,6.4vw,84px); gap:clamp(24px,3.2vw,44px); font-weight:600; border-bottom:1px solid var(--rule)}
+.brand {margin-right:auto; gap:11px; font-size:clamp(28px,2.9vw,36px); line-height:1; font-weight:740; letter-spacing:-.045em}
+.brand img {width:1.25em; height:auto}
+.cta, .outline {
+  width:fit-content; justify-content:center; gap:.6em; padding:.82em 1.18em;
+  line-height:1.35; font-size:clamp(16px,1.55vw,19px); font-weight:650; letter-spacing:-.012em;
+  border-radius:10px; border:1px solid transparent; transition:background .16s,border-color .16s,transform .16s;
+}
+.cta {background:var(--mint); color:#051a15; font-weight:700}
+.cta:hover {background:#a0ffdf; color:#051a15; transform:translateY(-1px)}
+.outline {border-color:#95a2b5; background:#0c1421cc}
+.outline:hover {background:#172332; border-color:var(--mint)}
+#share {padding:.5em .9em; font:inherit; border-radius:8px}
+
+/* The waves reach the edges. Both app screenshots keep their native proportions. */
+main > section {padding-inline:var(--edge)}
+.hero {
+  display:grid; grid-template-columns:41% 59%; align-items:center;
+  min-height:clamp(530px,56.5vw,740px);
+  background:var(--hero) url("wave.webp") center / 100% 100% no-repeat;
+}
+.intro {padding-bottom:13%}
+h1 {font-size:clamp(48px,5.88vw,78px); line-height:1.04; letter-spacing:-.04em; font-weight:750}
 h1 span {color:var(--mint)}
-.intro p {max-width:23.5em; font-size:clamp(17px,1.58vw,21px); line-height:1.4; margin:21px 0 34px; letter-spacing:-.015em; color:#d5dce4}
-.actions {gap:clamp(18px,2.5vw,34px)}
-.cta {justify-content:center; width:fit-content; gap:12px; background:var(--mint); color:#071712; border-radius:9px; padding:13px 23px; font-size:19px; font-weight:720; letter-spacing:-.024em; line-height:1.35; transition:background .16s,transform .16s}
-#get {font-size:clamp(18px,1.55vw,21px); padding-block:15px}
-.cta:hover {background:#9afad8; color:#061611; transform:translateY(-1px)}
-.link {font-weight:600; text-decoration:underline; text-underline-offset:4px; text-decoration-thickness:1px}
-.showcase {position:relative; aspect-ratio:1.36; pointer-events:none}
-#wave {position:absolute; left:-18%; top:-3%; width:153%; height:106%; stroke-width:3.1; stroke-linecap:round; filter:drop-shadow(0 0 9px #73ffdb41)}
-.desktop,.phone {position:absolute; background:#13181d; box-shadow:0 18px 38px #000a,0 4px 12px #0007; border:1.6px solid #7e8996}
-.desktop {width:66%; height:auto; top:0; left:3.5%; border-radius:2.4%}
-.phone {width:27.2%; bottom:0; right:7.7%; padding:1.45% .95% 1.7%; border-radius:14%/7%; background:#05070a; box-shadow:0 14px 40px #000c, inset 0 0 0 2px #293036; border-color:#9da3ac}
-.phone img {display:block; width:100%; height:auto; border-radius:9.5%/4.5%}
-.phone::after {content:""; position:absolute; bottom:1.1%; height:2px; width:29%; left:36%; border-radius:2px; background:#b6c0ca}
-#downloads,#faq {border-top:1px solid var(--rule); padding:26px 0 36px; scroll-margin-top:12px}
-h2 {font-size:clamp(35px,3.28vw,46px)}
-#tabs {display:flex; justify-content:space-between; margin-top:9px; gap:3px; border-bottom:1px solid var(--rule)}
-[role=tab] {position:relative; display:flex; justify-content:center; align-items:center; gap:12px; padding:17px 8px 20px; font-weight:620; flex:auto}
-[role=tab] svg {width:1.52em; height:1.52em}
-#tab-docker svg {width:1.9em}
-[role=tab]::after {content:""; position:absolute; bottom:-2px; left:0; right:0; height:5px; border-radius:4px; background:transparent}
-[aria-selected=true]::after {background:var(--mint)}
-[aria-selected=true] svg {color:var(--mint)}
-small {color:#201735; background:#d8c5ff; padding:3px 7px 4px; font-size:13px; font-weight:670; border-radius:12px; line-height:1.1; letter-spacing:-.01em}
-#panel {display:grid; grid-template-columns:51% 49%; margin-top:36px}
-.platform {min-width:0; padding-right:7%}
-#setup {min-width:0; padding-left:7%; border-left:1px solid var(--rule); scroll-margin-top:24px}
-h3 {font-size:clamp(26px,2.67vw,35px); gap:17px}
-h3 svg {width:1.1em; height:1.1em}
-#description {margin:14px 0 12px; max-width:30em; color:#e0e5e9; font-size:18px}
-#version, .invite, .verify {color:var(--muted); font-size:15px}
-#download {margin:20px 0 12px}
-.invite {gap:6px}
-.invite svg {width:16px; height:16px}
-.invite a {text-decoration:none}
-.invite a:hover {text-decoration:underline}
-ol {list-style:none; margin:10px 0 0; padding:0; counter-reset:steps}
-li {display:flex; align-items:flex-start; gap:18px; padding:16px 0; counter-increment:steps}
-li div {min-width:0; align-self:center; overflow-wrap:anywhere}
-li + li {border-top:1px solid #343e48}
-li::before {display:grid; place-items:center; content:counter(steps); flex:none; width:31px; height:31px; border:2px solid var(--mint); color:var(--mint); border-radius:50%; font-size:18px; font-weight:600}
-code {font: .9em/1.5 ui-monospace, Consolas, monospace; color:#a1f6dc; overflow-wrap:anywhere}
-.block,#hash {display:block; background:#19212a; border-radius:5px; padding:9px 12px; margin:10px 0}
-summary {list-style:none; display:flex; align-items:center; justify-content:space-between; cursor:pointer; font-weight:600; font-size:19px; padding:18px 2px; gap:20px}
+@supports (background-clip:text) {
+  h1 span {background:linear-gradient(105deg,#6bf5b9 15%,#75c9f8 96%); background-clip:text; color:transparent}
+}
+.intro p {font-size:clamp(17px,1.78vw,23px); max-width:94%; color:#d2dced; margin:1em 0 1.3em; line-height:1.45; letter-spacing:-.01em; text-wrap:balance}
+.actions {gap:clamp(12px,1.5vw,20px)}
+.invite {gap:.55em; font-size:clamp(14px,1.28vw,16px); color:var(--muted); width:fit-content; margin-top:1.15em}
+.invite:hover, .more:hover {text-decoration:underline}
+.showcase {position:relative; aspect-ratio:1.34; transform:translateY(5%)}
+.desktop, .phone {
+  position:absolute; background:#14181e; box-shadow:0 20px 34px #0009,0 4px 12px #0006; border:1px solid #717d8a;
+}
+.desktop {width:72%; height:auto; top:-2%; left:0; border-radius:3.3%}
+.phone {
+  width:32%; bottom:-1%; right:-2%; padding:2.4% 1.2% 2.8%; border-radius:15%/6.8%;
+  background:#05070a; box-shadow:0 14px 40px #000c,inset 0 0 0 2px #323943; border-color:#aeb6c0;
+}
+.phone img {display:block; width:100%; height:auto; border-radius:10%/4.5%}
+.phone::after {content:""; position:absolute; bottom:1.5%; height:2px; width:29%; left:36%; border-radius:2px; background:#b6c0ca}
+
+#downloads, #faq {padding-block:clamp(32px,3.2vw,48px) clamp(44px,4vw,60px)}
+#downloads {background:var(--panel); border-bottom:1px solid var(--rule)}
+.section-head, footer, .gallery-head, .gallery-controls {justify-content:space-between; gap:12px}
+.more {color:var(--mint); gap:.35em; font-weight:600}
+.more svg {height:1.1em; width:1.1em}
+#tabs {display:grid; grid-template-columns:repeat(5,1fr); margin-top:7px; border-bottom:1px solid #657387}
+[role=tab] {
+  position:relative; display:flex; align-items:center; justify-content:center; gap:.7em;
+  padding:16px 4px 18px; font-weight:600; color:#d6e0ef;
+}
+[role=tab] svg {width:1.45em; height:1.45em}
+[aria-selected=true] {color:var(--mint)}
+[aria-selected=true]::after {content:""; position:absolute; bottom:-1px; left:0; right:0; height:4px; background:currentColor}
+#panel {display:grid; grid-template-columns:51% 49%; margin-top:clamp(28px,3vw,40px)}
+.platform {min-width:0; padding-right:8%}
+#setup {min-width:0; padding-left:8%; border-left:1px solid var(--rule); scroll-margin-top:24px}
+#version, .verify {color:var(--muted); font-size:.94em}
+#version {margin-top:.55em}
+#description {margin:1em 0 1.35em; max-width:28em; color:#e0e6f0; text-wrap:pretty}
+#download {padding-inline:1.6em}
+ol {list-style:none; padding:0; margin:1em 0 0; counter-reset:steps}
+li {display:flex; gap:1em; counter-increment:steps; color:#dbe3ee}
+li + li {margin-top:1.15em}
+li div {min-width:0; overflow-wrap:anywhere}
+li::before {
+  display:grid; place-items:center; content:counter(steps); flex:none; width:1.85em; height:1.85em;
+  color:#06201c; background:var(--mint); border-radius:50%; font-weight:700;
+}
+code {font:.9em/1.5 ui-monospace,Consolas,monospace; color:#a1f6dc; overflow-wrap:anywhere}
+.block, #hash {display:block; background:#0c121a; border-radius:6px; padding:10px 12px; margin:10px 0}
+summary {display:flex; align-items:center; list-style:none; cursor:pointer; font-weight:600; gap:16px; padding:1.05em 0}
 summary::-webkit-details-marker {display:none}
-summary::after {content:""; width:9px; height:9px; border:solid currentColor; border-width:0 2px 2px 0; transform:rotate(45deg); flex:none; margin:-3px 8px 0 0}
-details[open] summary::after {transform:rotate(225deg); margin-top:6px}
-details p {max-width:50em; color:var(--muted); margin:0 0 15px}
-.verify summary {width:fit-content; font-size:15px; gap:12px; padding:10px 0 0}
-.verify summary::after {width:6px; height:6px}
+details p {max-width:48em; color:var(--muted); margin:0 0 14px}
+.verify summary {width:fit-content; gap:.5em; padding:13px 0 4px; font-weight:500}
+.verify[open] svg {transform:rotate(180deg)}
 .verify p {margin:10px 0}
-#copy {margin-right:14px; color:var(--mint)}
-#faq h2 {margin-bottom:20px}
-#faq details {border-top:1px solid #39434e; scroll-margin-top:20px}
-#faq details:last-child {border-bottom:1px solid #39434e}
-#faq details[open] {padding-bottom:8px}
-footer {border-top:1px solid var(--rule); padding:26px 0 40px; font-size:15px; color:var(--muted)}
-footer .brand {font-size:24px; gap:9px; color:var(--text); letter-spacing:-1px}
+#copy {margin-right:14px; color:var(--mint); text-decoration:underline; text-underline-offset:.22em}
+#faq h2 {margin-bottom:.45em}
+#faq details {border-bottom:1px solid var(--rule); scroll-margin-top:20px}
+#faq summary {justify-content:space-between; font-size:1.06em; padding-block:.72em}
+#faq summary::after {
+  content:""; width:15px; height:15px; flex:none; margin-right:4px;
+  background:linear-gradient(currentColor,currentColor) center / 100% 2px no-repeat,
+             linear-gradient(currentColor,currentColor) center / 2px 100% no-repeat;
+}
+#faq details[open] {padding-bottom:6px}
+#faq details[open] summary::after {background-size:100% 2px,0 0}
+footer {border-top:1px solid var(--rule); padding:24px 0 38px; font-size:.94em}
+footer .brand {font-size:24px; gap:9px}
+
 dialog {color:var(--text); padding:12px 22px; border:1px solid var(--rule); background:#11171e; width:min(860px,95vw); border-radius:18px}
 dialog::backdrop {background:#05070bea}
 body:has(dialog[open]) {overflow:hidden}
-.gallery-head,.gallery-controls {justify-content:space-between; font-weight:600; gap:10px}
+.gallery-head, .gallery-controls {font-weight:600}
 .gallery-head h3 {font-size:24px}
 .gallery-controls span {color:var(--muted)}
-.gallery-controls button {padding:12px 0}
+.gallery-controls button {padding:12px 0; gap:6px}
 #close {font-size:30px; width:42px; line-height:42px}
 #slide {display:block; height:min(71dvh,730px); width:100%; object-fit:contain; margin:12px auto}
 #status:not(:empty) {position:fixed; bottom:28px; left:50%; transform:translateX(-50%); text-align:center; background:var(--text); color:var(--bg); font-weight:600; font-size:16px; padding:12px 20px; border-radius:9px; box-shadow:0 3px 17px #0008; width:max-content; max-width:90vw; z-index:4}
-@media (max-width:1080px) {
-  :root {--edge:4vw; font-size:16px}
+#previous svg {transform:rotate(90deg)}
+#next svg {transform:rotate(-90deg)}
+@media (min-width:1750px) {
+  .hero {background-size:100% 88%; background-position:bottom}
+}
+@media (max-width:1050px) {
+  .actions > * {padding-inline:1em}
   .intro p {max-width:95%}
-  #get {padding:13px 19px}
-  .brand {font-size:29px}
-  .brand img {width:1.22em; height:auto}
-  [role=tab] {gap:8px; padding-inline:5px}
-  .hero {padding-block:5%}
+  .brand {gap:9px}
 }
 @media (max-width:940px) {
-  #tabs {display:grid; grid-template-columns:repeat(3,1fr); border:0; gap:0 6px; margin-top:16px}
-  [role=tab] {border-bottom:1px solid var(--rule); padding-block:14px}
-  [role=tab]::after {height:4px}
-  .intro p {margin:17px 0 23px}
-  #get {font-size:16px; padding:13px 15px; gap:8px}
-  .actions {gap:18px}
-  .desktop {left:5%}
-  .phone {right:6%}
-  .hero {padding-block:7%}
-  #panel {grid-template-columns:1fr 1fr}
-  #description {font-size:16px}
-  #version {line-height:1.7}
-  h3 {gap:10px}
+  .hero {grid-template-columns:45% 55%; min-height:550px; background-size:100% 90%; background-position:bottom}
+  .intro {padding-bottom:20%}
+  .intro p {font-size:17px; margin:16px 0 22px}
+  .actions > * {font-size:15px; padding:.85em .8em; gap:7px}
+  .invite {font-size:13px}
+  [role=tab] {gap:8px; font-size:15px}
+  #setup {padding-left:6%}
+  .platform {padding-right:6%}
 }
-@media (max-width:730px) {
-  :root {--edge:6vw}
+@media (max-width:760px) {
+  :root {--edge:6%}
   nav {min-height:66px; gap:18px; font-size:15px}
   nav a[href="#setup"] {display:none}
-  .hero {display:flex; flex-direction:column; gap:29px; padding:40px 0 28px}
+  .hero {display:flex; flex-direction:column; gap:22px; padding-top:38px; background:var(--hero); overflow:hidden}
   .intro {width:100%; padding:0; text-align:center}
-  h1 {font-size:clamp(42px,12.6vw,68px)}
-  .intro p {max-width:min(400px,100%); margin:16px auto 23px; font-size:17px; text-wrap:pretty}
-  .actions {justify-content:center; gap:24px}
-  #get {font-size:17px; padding-inline:18px}
-  .showcase {width:min(98%,465px)}
-  .desktop {left:5%}
-  #wave {left:-26%; width:150%}
-  #panel {display:block; margin-top:29px}
+  h1 {font-size:clamp(42px,12.8vw,68px)}
+  .intro p {max-width:21em; margin:16px auto 22px; font-size:17px}
+  .actions {justify-content:center; gap:14px}
+  .actions > * {font-size:16px; padding-inline:1em}
+  .invite {margin:14px auto 0; font-size:14px}
+  .showcase {transform:none; isolation:isolate; width:min(98%,460px); margin-block:9% 12%}
+  .showcase::before {
+    content:""; position:absolute; z-index:-1; inset:-17% auto -19% 50%; transform:translateX(-50%);
+    width:100vw; background:url("wave.webp") center / 100% 100% no-repeat;
+  }
+  .phone {right:0; width:31%}
+  #faq summary {padding-block:.94em}
+  .section-head .more {font-size:14px}
+  #tabs {grid-template-columns:repeat(6,1fr); border:0; margin-top:12px}
+  #tabs > * {grid-column:span 2}
+  #tabs > :nth-child(n+4) {grid-column:span 3}
+  [role=tab] {flex-direction:column; gap:6px; padding:13px 0; border-bottom:1px solid var(--rule)}
+  [role=tab] svg {width:26px; height:26px}
+  #panel {display:block; margin-top:28px}
   .platform {padding:0}
   #setup {padding:24px 0 0; border:0; border-top:1px solid var(--rule); margin-top:24px}
-  h3 {font-size:27px}
-  [role=tab] {flex-direction:column; gap:6px; padding:14px 0; font-size:15px}
-  [role=tab] svg {width:26px; height:26px}
-  [role=tab]:nth-child(n+4) {justify-content:flex-start}
-  small {font-size:11px}
-  #tabs {margin-top:5px}
-  #downloads,#faq {padding:22px 0}
-  .verify summary {padding-block:12px}
-  #faq h2 {margin-bottom:15px}
-  summary {font-size:17px}
+  #downloads, #faq {padding-block:28px 32px}
+  h2 {font-size:clamp(26px,7.3vw,34px)}
   li {gap:13px}
-  li::before {width:27px; height:27px; font-size:16px}
+  li::before {width:27px; height:27px}
   footer .brand {font-size:20px}
   footer {font-size:14px}
 }
-@media (max-width:530px) {
+@media (max-width:540px) {
   nav a[href="#downloads"] {display:none}
-  nav .brand {font-size:25px; gap:8px}
+  nav .brand {font-size:24px; gap:8px}
   nav button {gap:7px}
   dialog {padding:10px 12px}
 }
-@media (max-width:360px) {
+@media (max-width:380px) {
   nav {font-size:14px; gap:12px}
   nav .brand {font-size:22px}
-  .actions {gap:14px; font-size:15px}
-  #get {padding:12px; font-size:16px}
-  [role=tab] {font-size:14px}
-  small {font-size:10px}
-  footer {font-size:13px}
-  .gallery-controls {font-size:14px}
+  .actions {gap:10px}
+  .actions > * {font-size:14px; padding:12px .8em}
+  .invite {font-size:13px}
+  .section-head .more {font-size:13px}
+  footer, .gallery-controls {font-size:13px}
 }
 @media (prefers-reduced-motion:reduce) {
-  .cta {transition:none}
+  .cta, .outline {transition:none}
   .cta:hover {transform:none}
+}
+@media (forced-colors:active) {
+  h1 span {color:CanvasText; background:none}
+  [aria-selected=true] {border-bottom:4px solid Highlight}
+  #faq summary::after {content:"+"}
+  #faq details[open] summary::after {content:"−"}
 }

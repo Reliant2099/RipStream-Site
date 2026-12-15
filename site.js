@@ -8,12 +8,12 @@ const builds = [
     "name": "Windows",
     "version": "1.6.1 · Windows 10 or 11 x64 · 166 MB",
     "title": "RipStream for Windows",
-    "description": "Trim clips, convert recordings to MP4 or MP3, or save a copy to your Jellyfin library folder.",
+    "description": "Back up your YouTube uploads, add a Reel to a slideshow, or pull the audio from an interview for your next production.",
     "format": "ZIP",
     "steps": [
-      "Extract the entire ZIP to a new folder. Keep the tools and DLLs together.",
-      "Close other copies and run <strong>RipStream.exe</strong>. This unsigned test build needs .NET Framework 4.8.",
-      "Choose <strong>Local file</strong> and open <strong>Samples → Sample clip.mp4</strong>. Select MP3 and convert the five-second tone."
+      "Extract the entire ZIP to a new folder. Keep the tools and DLLs with the app.",
+      "Close other copies and open <strong>RipStream.exe</strong>. This unsigned build needs .NET Framework 4.8.",
+      "Under <strong>Video link</strong>, paste a link to a video you own or have permission to save. Choose <strong>MP4</strong> for video or <strong>MP3</strong> for audio, then click <strong>Convert</strong>."
     ],
     "filename": "RipStream-Windows-x64-2026-12-14-r3.zip",
     "sha256": "ba483c7eaa3f5733cde97098237c439a353c5922947349912c4f78bd151bf20c"
@@ -38,12 +38,12 @@ const builds = [
     "name": "Android",
     "version": "0.4 · Android 10+ · ARM64 · 54 MB",
     "title": "RipStream for Android",
-    "description": "Import your own uploads or share a supported video link to your phone. Start with a fresh install.",
+    "description": "Share a public video link with RipStream to watch offline or listen on the go. You can also import your own videos under My uploads. Requires a fresh install.",
     "format": "APK",
     "steps": [
       "Open the APK in <strong>Files</strong> and tap <strong>Install</strong>. Keep Play Protect on. Allow installs from Files only for this installation.",
       "This test signature differs from 0.3. If there’s a conflict, keep the old app to protect its history.",
-      "In <strong>My uploads</strong>, select a short video you own. Check <strong>Downloads → RipStream</strong>. Some 16 KB page-size devices may have trouble converting."
+      "Paste a public link under <strong>One video</strong>. Choose <strong>Video</strong> or <strong>Audio</strong> and download to <strong>Downloads → RipStream</strong>. Some 16 KB page-size devices may have trouble converting."
     ],
     "filename": "RipStream-Android-0.4-arm64.apk",
     "sha256": "58c9394f85e5dc8193b32b6771d0dba1285e9684ebb976d6763b27b5651385d7"
@@ -53,7 +53,7 @@ const builds = [
     "name": "Extension",
     "version": "1.1.0 · Requires RipStream for Windows · 48 KB",
     "title": "Open in RipStream",
-    "description": "Send a supported page to the Windows app from Brave, Chrome, Edge or Firefox. The extension is also in the Windows ZIP.",
+    "description": "Send a video or playlist straight from Brave, Chrome, Edge, or Firefox to RipStream for Windows. Review the link before you download. The Windows ZIP includes this extension.",
     "format": "ZIP",
     "steps": [
       "In RipStream for Windows, press <strong>F1</strong> and enable browser links. Extract the ZIP to a permanent folder.",
@@ -78,22 +78,6 @@ const builds = [
     "badge": "Preview",
     "filename": "RipStream-Linux-0.1.0-amd64.deb",
     "sha256": "c37b48e8acee88f2150d531c61de5629d3277b3922a48ecdc1feb8265975d2b7"
-  },
-  {
-    "id": "docker",
-    "name": "Docker",
-    "version": "0.1.0 · Linux · Docker Compose v2 · 74 KB",
-    "title": "Docker for Jellyfin",
-    "description": "Try an optional worker that saves authorized public uploads to a folder Jellyfin can scan. This experimental kit starts empty, with cleanup off.",
-    "format": "test ZIP",
-    "steps": [
-      "Extract to a fresh folder away from live media. Open <strong>START HERE.txt</strong> and follow <strong>First check on Linux</strong> to set folder permissions and verify all mounts.",
-      "Build with <code>docker compose build</code>. Check the empty configuration.<code class=\"block\">docker compose run --rm --no-deps ripstream --check</code>",
-      "Look for <strong>Validated 0 subscriptions</strong> and stop there. You don’t need a Jellyfin server or credentials for this check."
-    ],
-    "badge": "Experimental",
-    "filename": "RipStream-Docker-0.1.0-experimental.zip",
-    "sha256": "3ab754af4c8bbf0271e38187248d5dee07514468d48a88022de904b72c5b12f4"
   }
 ];
 
@@ -104,7 +88,7 @@ const tabs = builds.map((build, i) => {
   tab.setAttribute("role", "tab");
   tab.setAttribute("aria-controls", "panel");
   tab.innerHTML = `<svg aria-hidden="true"><use href="#icon-${build.id}"/></svg>
-    <span>${build.name}</span>${build.badge ? "<small>" + build.badge + "</small>" : ""}`;
+    <span>${build.name}</span>`;
   tab.addEventListener("click", () => choose(i));
   tab.addEventListener("keydown", event => {
     const keys = {ArrowRight: i+1, ArrowLeft: i-1, Home: 0, End: builds.length-1};
@@ -128,10 +112,9 @@ function choose(index, updateURL = true) {
     tab.tabIndex = i === index ? 0 : -1;
   });
   $("#panel").setAttribute("aria-labelledby", tabs[index].id);
-  $("#platform-icon").setAttribute("href", "#icon-" + build.id);
   $("#title").textContent = build.title;
   $("#description").textContent = build.description;
-  $("#version").textContent = "Version " + build.version;
+  $("#version").textContent = (build.badge ? build.badge + " · " : "") + "Version " + build.version;
   $("#download").href = release + build.filename;
   $("#download span").textContent = "Download " + build.format;
   $("#hash").textContent = build.sha256;
@@ -179,8 +162,8 @@ $("#share").onclick = () => {
 $("#copy").onclick = () => copy(builds[selected].sha256, "SHA-256 copied");
 
 const gallery = [
-  ["Windows", "windows.png", "Sample Windows conversion screen with MP4 selected"],
-  ["Android", "android.png", "One video and output format selection on Android"],
+  ["Windows", "windows.png", "Video link field with MP4 video selected and MP3 audio available"],
+  ["Android", "android.png", "Paste a public video link and choose Video or Audio on Android"],
   ["Browser extension", "popup.png", "Choose the current video or its playlist"],
   ["Linux preview", "linux.png", "GTK converter with local file and MP3 or MP4 export"]
 ];
@@ -207,21 +190,3 @@ modal.onclick = event => {
   if (event.clientX < rect.left || event.clientX > rect.right ||
       event.clientY < rect.top || event.clientY > rect.bottom) modal.close();
 };
-
-// The mark's equalizer continues behind the two screenshots.
-const wave = $("#wave");
-for (let i = 0; i < 111; ++i) {
-  const x = i * 9;
-  const y = 385 - 268 / (1 + Math.exp(-(x - 515) / 92));
-  const amplitude = 22 + 50 * Math.sin(i * .137) ** 2 + 42 * Math.sin(i * .079) ** 2;
-  const h = amplitude * (.58 + .42 * Math.abs(Math.sin(i * 2.08 + .3)));
-  const line = document.createElementNS(wave.namespaceURI, "line");
-  line.setAttribute("x1", x);
-  line.setAttribute("x2", x);
-  line.setAttribute("y1", y - h);
-  line.setAttribute("y2", y + h);
-  const t = Math.min(1, Math.max(0, (x % 620 - (x < 620 ? 0 : 80)) / 235));
-  line.setAttribute("stroke", `rgb(${111 + t * 87},${245 - t * 96},${194 + t * 60})`);
-  line.setAttribute("opacity", Math.min(.97, .12 + i / 6));
-  wave.append(line);
-}
