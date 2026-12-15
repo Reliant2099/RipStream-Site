@@ -127,7 +127,13 @@ function choose(index, updateURL = true) {
   $("#download use").setAttribute("href", sourceOnly ? "#arrow" : "#save");
   $("#download span").textContent = sourceOnly ? "View build guide" : "Download " + build.format;
   $("#hash").textContent = build.sha256 || "";
-  $("#android-source").hidden = build.id !== "android" || sourceOnly;
+  $("#release-links").hidden = sourceOnly;
+  if (!sourceOnly) {
+    const android = build.id === "android";
+    const path = android ? "releases/tag/" : "tree/";
+    $("#release-source").href = "https://github.com/Reliant2099/RipStream/" + path + build.tag;
+    $("#release-source").textContent = android ? "Android source packages" : "Source code";
+  }
   $(".verify").open = false;
   $(".verify").hidden = sourceOnly;
   $("#setup h3").textContent = sourceOnly ? "Build from source" : "Setup";
@@ -141,7 +147,7 @@ function followLink() {
   if (index >= 0) {
     choose(index, false);
     $("#downloads").scrollIntoView();
-  } else if (hash === "access" || hash === "checksums") {
+  } else if (hash === "access" || hash === "checksums" || hash === "license") {
     const details = document.getElementById(hash);
     details.open = true;
     details.scrollIntoView();
@@ -150,7 +156,7 @@ function followLink() {
 choose(0, false);
 followLink();
 window.addEventListener("hashchange", followLink);
-for (const link of document.querySelectorAll('a[href="#access"], a[href="#checksums"]')) {
+for (const link of document.querySelectorAll('a[href="#access"], a[href="#checksums"], a[href="#license"]')) {
   link.onclick = () => { document.querySelector(link.hash).open = true; };
 }
 

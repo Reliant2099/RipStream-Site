@@ -90,7 +90,7 @@ h1 span {color:var(--mint)}
 #setup {min-width:0; padding-left:8%; border-left:1px solid var(--rule); scroll-margin-top:24px}
 #version, .verify {color:var(--muted); font-size:.94em}
 #version {margin-top:.55em; text-wrap:balance}
-#android-source {margin-top:14px; font-size:.92em; color:var(--muted)}
+#release-links {margin-top:14px; font-size:.92em; color:var(--muted)}
 #description {margin:1em 0 1.35em; max-width:28em; color:#e0e6f0; text-wrap:pretty}
 #download {padding-inline:1.6em}
 ol {list-style:none; padding:0; margin:1em 0 0; counter-reset:steps}

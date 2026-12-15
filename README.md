@@ -16,11 +16,11 @@ Download a preview without signing in. [Verify its checksum](https://reliant2099
 
 Use recordings you own or have permission to save.
 
-## Sharing and modifying RipStream
+## License
 
-The [RipStream Source-Available License](https://github.com/Reliant2099/RipStream/blob/master/LICENSE) lets you use the covered software for free and keep personal edits private. Share copies for free with the matching source, notices and change descriptions under the same terms. You can use RipStream to make a paid production. You cannot sell the covered software or include it in a paid product or service.
+RipStream’s original software, including the code for this website, is licensed under the [GNU General Public License version 3 only](LICENSE) (`GPL-3.0-only`). It comes without warranty. Third-party components retain their own licenses and notices.
 
-[Android 0.5.1](https://github.com/Reliant2099/RipStream/blob/android-0.5.1/Source/Android/LICENSE) is separately licensed under GPL v3, which allows commercial redistribution under its terms. Third-party components keep their own licenses.
+You may use and modify the software privately. You may share or sell copies under the GPL. Keep the license and notices, mark and date changes, license covered derivatives under GPL v3 and provide the corresponding source when distributing binaries. Each [download](https://reliant2099.github.io/RipStream-Site/#downloads) links to the source for that version.
 
 ## Help improve RipStream
 
