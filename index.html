@@ -4,18 +4,18 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#090e16">
-  <meta name="description" content="Download videos or just the audio from YouTube, Facebook, Instagram, TikTok, X (Twitter), and Vimeo on Windows and Android. Keep offline backups or use clips in your projects.">
-  <meta property="og:title" content="RipStream · Download social videos">
-  <meta property="og:description" content="Paste a link from YouTube, Facebook, Instagram, TikTok, X (Twitter), or Vimeo. Save the video or just the audio on Windows or Android.">
-  <meta property="og:image" content="https://reliant2099.github.io/RipStream-Site/ripstream.png">
-  <meta property="og:image:alt" content="RipStream on Windows and Android, ready to download a video or its audio">
+  <meta name="description" content="Back up videos or save MP3 audio from YouTube, Facebook, Instagram, TikTok, X and Vimeo on Windows and Android. Free and open source, with no ads or bundled adware.">
+  <meta property="og:title" content="RipStream · Ad-free video and audio backups">
+  <meta property="og:description" content="Back up videos from six sites on Windows and Android. Save MP4 or MP3 files on your device without ads or pop-up offers.">
+  <meta property="og:image" content="https://reliant2099.github.io/RipStream-Site/ripstream.png?v=165-052">
+  <meta property="og:image:alt" content="RipStream on Windows and Android. Back up videos from six sites. No ads or adware.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="referrer" content="no-referrer">
-  <title>RipStream · Download social videos and audio</title>
+  <title>RipStream · Ad-free video and audio backups from six sites</title>
   <link rel="icon" href="logo.png">
   <link rel="preload" as="image" href="wave.webp">
-  <link rel="stylesheet" href="style.css?v=20261215-2">
-  <script defer src="site.js?v=20261215-5"></script>
+  <link rel="stylesheet" href="style.css?v=20261215-3">
+  <script defer src="site.js?v=20261215-6"></script>
 </head>
 <body id="top">
   <svg aria-hidden="true" width="0" height="0" style="position:absolute" xmlns="http://www.w3.org/2000/svg">
@@ -33,27 +33,28 @@
   </svg>
   <header><nav class="wrap" aria-label="Main">
     <a class="brand" href="#top"><img src="logo.png" width="44" height="44" alt="">RipStream</a>
-    <a href="#downloads">Downloads</a><a href="#setup">Setup</a><a href="#faq">FAQ</a>
+    <a href="#downloads">Downloads</a><a href="#setup">Setup</a><a href="manual.html">Manual</a><a href="#faq">FAQ</a>
     <button id="share" class="outline" title="Copy a public link to this page"><svg aria-hidden="true"><use href="#share-icon"/></svg>Share</button>
   </nav></header>
   <main>
     <section class="hero">
       <div class="intro">
         <h1>Download<br><span>social videos.</span></h1>
-        <p>Paste a link from YouTube, Facebook, Instagram, TikTok, X (Twitter), or Vimeo. Save the video or just the audio for offline use on Windows or Android.</p>
+        <p>Back up videos from YouTube, Facebook, Instagram, TikTok, X (Twitter) and Vimeo. Save MP4 video or MP3 audio on Windows and Android.</p>
+        <a class="promise" href="#safety">No ads, adware or pop-up offers.<svg aria-hidden="true"><use href="#arrow"/></svg></a>
         <div class="actions"><a id="get" class="cta" href="#downloads"><svg aria-hidden="true"><use href="#save"/></svg>Get RipStream</a>
         <button class="outline" id="screens" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#gallery"/></svg>See the app</button></div>
         <a class="source" href="https://github.com/Reliant2099/RipStream"><svg aria-hidden="true"><use href="#source"/></svg>Source code on GitHub</a>
       </div>
       <div class="showcase">
         <img class="desktop" src="windows.png?v=165" alt="Paste a video link in RipStream for Windows and choose MP4 video or MP3 audio" width="1452" height="1468">
-        <div class="phone"><img src="android.png" alt="RipStream for Android" width="1031" height="2236"></div>
+        <div class="phone"><img src="android.png?v=052" alt="Share a link with RipStream for Android or paste one under One video" width="1031" height="2236"></div>
       </div>
     </section>
     <section id="downloads">
       <div class="section-head">
         <h2>Downloads</h2>
-        <a href="#access" class="more">What’s available?<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        <a href="#access" class="more">Compare devices<svg aria-hidden="true"><use href="#arrow"/></svg></a>
       </div>
       <noscript>JavaScript is needed for the device picker. <a href="https://github.com/Reliant2099/RipStream/releases">Browse releases on GitHub.</a></noscript>
       <div id="tabs" role="tablist" aria-label="Platforms"></div>
@@ -75,39 +76,71 @@
         <div id="setup"><h3>Setup</h3><ol></ol></div>
       </div>
     </section>
-    <section id="faq">
-      <h2>Frequently asked questions</h2>
-      <details><summary>Which video links can I use?</summary>
-        <p>On Windows and Android, paste a direct link to a YouTube video or Short, a Facebook or Instagram Reel, a video post on TikTok or X (Twitter), or a Vimeo video. If a short share link fails, try the full video address.</p>
-        <p>On Android, open a Facebook share link in Brave and copy the address once the Reel loads. For Instagram, open the Reel in the chat or feed, tap <strong>Share</strong> or the three dots and choose <strong>Copy link</strong>.</p>
-        <p>Use videos you own or have permission to save. Sites can restrict downloads. Android uses public links and lets you import your own private uploads from YouTube Studio or Google Takeout. The Mac and Linux previews work with local files.</p>
+    <section id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">Frequently asked questions</h2>
+      <div class="manual-links"><a href="manual.html">Read the user manual</a><a href="RipStream-User-Manual.pdf" download>Download PDF</a><a href="manual.html" download="RipStream User Manual.html">Save offline guide</a></div>
+      <h3>Links and backups</h3>
+      <details id="reels"><summary>Why does RipStream ask for a direct link when I’m already watching a Reel?</summary>
+        <p>A share button can copy a shortcut or a conversation. In the social app, open the Reel and try <strong>Share → RipStream</strong> if offered. If the link needs replacing, stay in <strong>One video</strong> on Android.</p>
+        <p><strong>Facebook</strong> · If you get <code>facebook.com/share/r/…</code>, open it in Brave or another browser. Once the Reel loads, copy from the browser’s address bar or its Share menu. Look for <code>/reel/</code> followed by digits.</p>
+        <p><strong>Instagram</strong> · <code>instagram.com/direct/t/…</code> opens a chat. Open the Reel itself in the app or browser. Tap <strong>⋯</strong> or <strong>Share to</strong>, then <strong>Copy link</strong>. Keep chat addresses private.</p>
+        <p>Tap <strong>Paste</strong> in RipStream. If it’s hidden, clear the old link first. <a href="manual.html#links">See examples for all six sites</a>.</p>
       </details>
-      <details><summary>How do I back up a YouTube playlist?</summary>
-        <p>Paste a public playlist or channel link into <strong>Channels &amp; playlists</strong> on Windows or <strong>Channel or playlist</strong> on Android. Preview the list and choose which available videos to keep. RipStream saves each one as a separate file and skips unchanged files when you repeat the batch in the same format and folder.</p>
+      <details id="backups"><summary>Can I back up an entire channel or choose just a few videos?</summary>
+        <p>Copy the YouTube channel or playlist address. On Windows, open <strong>Channels &amp; playlists</strong>, paste it and choose <strong>Preview</strong>. On Android, paste under <strong>Channel or playlist</strong>, then tap <strong>Preview recordings → Review titles</strong>.</p>
+        <p>Uncheck anything you want to skip. Select video or audio and confirm the count. RipStream saves each available recording separately. On Windows, you can also preview TikTok profiles and collections or Vimeo channels and showcases.</p>
+        <p>For Facebook, Instagram and X, save one video post at a time. Backups run when you start them. To add new uploads, <a href="#resume">repeat the batch</a>. Use content you own or have permission to save.</p>
       </details>
-      <details><summary>How do I save just the audio?</summary>
-        <p>Paste the video link. On Windows, choose <strong>MP3</strong> and click <strong>Download MP3</strong>. On Android, choose <strong>Audio</strong>, select <strong>MP3</strong> and tap <strong>Download audio track</strong>. You can listen offline or use the track in a production.</p>
+      <details id="private"><summary>It plays in my browser. Why does the download fail or skip some titles?</summary>
+        <p>Try the video in a signed-out browser window. A private, deleted or still-live video may be missing from a preview. Sites can also restrict downloads of videos that play normally.</p>
+        <p>On Windows, use <a href="manual.html#signin">Sign in…</a> for one video or <strong>Sign in &amp; preview</strong> for a collection. Confirm only a profile you trust. The downloader can read cookies for all sites in that profile. <strong>Separate Firefox</strong> gives you a temporary session.</p>
+        <p>Android downloads public links while signed out. For your own private YouTube uploads, <a href="manual.html#uploads">import files from Studio or Takeout</a> under <strong>My uploads</strong>. Include the videos and metadata with your playlist CSV.</p>
       </details>
-      <details id="access"><summary>Which versions can I download?</summary>
-        <p>Download the <a href="#windows">Windows installer</a>, <a href="#android">Android APK</a>, <a href="#macos">Mac preview</a>, <a href="#linux">Linux preview</a> or <a href="#extension">browser extension</a> without signing in. The Mac and Linux previews convert local recordings. The extension needs RipStream for Windows.</p>
-        <p>Choose a device and click <strong>Share</strong> to send a friend the download page for that platform.</p>
+      <details id="extension-help"><summary>The extension opens the wrong copy of RipStream. How do I switch it?</summary>
+        <p>Open the Windows copy you want. Press <strong>F1</strong>, choose <strong>Switch browser links…</strong> and check both paths before confirming. On a fresh setup choose <strong>Enable browser links</strong>.</p>
+        <p>If a job or link is already open, finish it and look for <strong>Open browser link →</strong> in the title bar. In Firefox, <a href="manual.html#browser">reload the temporary extension</a> after restarting. You can always use <strong>Copy link</strong> in the popup.</p>
       </details>
-      <details id="checksums"><summary>How do I verify the download?</summary>
-        <p>Choose the device and open <strong>Verify this file</strong>. In the download folder, run the command for your computer with the actual filename in place of <strong>FILENAME</strong>.</p>
-        <p>Windows PowerShell <code>Get-FileHash -Algorithm SHA256 ".\FILENAME"</code><br>Mac <code>shasum -a 256 "./FILENAME"</code><br>Linux <code>sha256sum "./FILENAME"</code></p>
-        <p>Compare all 64 characters, ignoring capitalization. If anything differs, leave the file unopened and report the filename and version on <a href="https://github.com/Reliant2099/RipStream/issues">GitHub</a>.</p>
+      <h3>Saved files and formats</h3>
+      <details id="resume"><summary>My backup stopped halfway through. Will I get duplicates if I start again?</summary>
+        <p>Free up room for the working files and the finished copies. Preview the same collection, choose the same format and destination, then start again. RipStream skips matching completed files and starts unfinished titles from the beginning.</p>
+        <p>On Windows, keep the hidden <code>.cutroom-batch-v1.tsv</code> file in the collection folder. For a private batch, choose <strong>Sign in &amp; preview</strong> again and recheck your selection. On Android, keep the app’s storage intact. Moving or changing files can cause them to download again. <a href="manual.html#batch">See the queue and retry steps</a>.</p>
       </details>
-      <details><summary>How do I get updates?</summary>
-        <p>If RipStream for Windows keeps showing <strong>Retry update check</strong>, install <a href="#windows">1.6.4 or later</a> to restore automatic checks. See <a href="https://github.com/Reliant2099/RipStream/releases">GitHub Releases</a> for updates. Verify each file before installing it. If you built RipStream from source, follow the latest build guide for your platform.</p>
+      <details id="formats"><summary>Why did I get an MKV or Opus file when I wanted MP4 or MP3?</summary>
+        <p><strong>Best available</strong> keeps the source streams. The file type depends on the site. For an editor, choose <strong>MP4 for editing</strong>. For audio, choose <strong>Audio</strong> on Android or <strong>Audio only</strong> in a Windows batch, then <strong>MP3</strong>.</p>
+        <p>Already have the file? On Windows, choose <strong>From file → Browse…</strong>, open it and select <strong>Convert to MP4</strong> or <strong>Convert to MP3</strong>. To <a href="manual.html#convert">keep only an excerpt</a>, set the start and end under <strong>Trim clip</strong>.</p>
       </details>
-      <details id="license"><summary>Can I change or share RipStream?</summary>
-        <p>Yes. RipStream is free to download. Its original software uses the <a href="https://github.com/Reliant2099/RipStream/blob/master/LICENSE">GNU General Public License version 3 only</a>. You can keep private edits to yourself. You can also share or sell copies under the GPL.</p>
-        <p>When distributing a build, preserve notices, include the license and provide the corresponding source as the GPL requires. Mark and date your changes and keep covered derivatives under GPL v3. Choose a device above for its source link. Third-party components keep their own licenses.</p>
+      <details id="saved"><summary>The link cleared. Where did my file go?</summary>
+        <p>A successful single download clears the field for the next link. On Windows, choose <strong>Show file</strong> or check <strong>Save to</strong>, usually <code>Videos\RipStream</code>. Collections have their own subfolders. On Android, tap <strong>Open downloads</strong> and look in <code>Downloads/RipStream</code>.</p>
+        <p>If you stop or the download fails, the link stays available for retry. <a href="manual.html#controls">Find settings and download history</a>.</p>
       </details>
-      <details><summary>How can I report a bug or contribute?</summary>
-        <p><a href="https://github.com/Reliant2099/RipStream/issues/new">Open an issue</a> with your device, operating system, app version and the steps to reproduce the bug. Issues are public. Leave out recordings, personal links, usernames, local paths and logs.</p>
-        <p>To suggest a fix, read the <a href="https://github.com/Reliant2099/RipStream/blob/master/CONTRIBUTING.md">contribution guide</a>, fork <a href="https://github.com/Reliant2099/RipStream">RipStream</a> and open a pull request with your changes and test results.</p>
+      <h3>Safety and installation</h3>
+      <details id="safety"><summary>Does RipStream show ads or ask me to install extra software?</summary>
+        <p>RipStream has no in-app ads, promotional pop-ups or paid unlocks. We don’t bundle adware, malware or unrelated offers with official releases. Conversion runs on your device, so you can save a file without uploading it to a converter website.</p>
+        <p>Windows Setup lists the media tools it needs before you install. It downloads FFmpeg, FFprobe, Deno and yt-dlp from their publishers on GitHub and checks their SHA-256 values. Source sites can still show their own ads when you visit them.</p>
+        <p>Use the <a href="#downloads">official downloads</a> and <a href="#checksums">verify your copy</a>. Leave malware protection on. Stop if a file is blocked or a page asks you to disable protection or install an unrelated add-on.</p>
       </details>
+      <details id="access"><summary>Why can’t I find a place to paste a link on Mac or Linux?</summary>
+        <p>The current <a href="#macos">Mac</a> and <a href="#linux">Linux</a> previews convert recordings already on your computer. Mac exports M4A or MP4. Linux exports MP3 or MP4.</p>
+        <p>To back up online videos, use <a href="#windows">Windows</a> or <a href="#android">Android</a>. The optional <a href="#extension">extension</a> sends links to the Windows app. All five downloads are available without a GitHub account.</p>
+      </details>
+      <details id="install"><summary>Android says the APK conflicts with an existing app. Should I uninstall?</summary>
+        <p>Keep the installed copy to preserve its history. The original 0.3 signing key differs from later releases. The signed 0.5.2 APK can update a matching 0.4 or 0.5 installation in place. Check that your phone runs Android 10 or later on ARM64.</p>
+        <p>Back up your files, <a href="#checksums">check the APK</a> and leave <a href="https://support.google.com/googleplay/answer/2812853">Play Protect</a> enabled. If the conflict continues, stop and report both versions.</p>
+      </details>
+      <details id="checksums"><summary>How do I check that my download matches the published file?</summary>
+        <p>Choose your device under <a href="#downloads">Downloads</a> and expand <strong>Verify this file</strong>. In the download folder, replace <strong>FILENAME</strong> with the actual filename. You can copy the APK to a computer to check it.</p>
+        <p><a href="https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/get-filehash">Windows PowerShell</a><code class="block">Get-FileHash -Algorithm SHA256 ".\FILENAME"</code>Mac<code class="block">shasum -a 256 "./FILENAME"</code>Linux<code class="block">sha256sum "./FILENAME"</code></p>
+        <p>Compare all 64 characters, ignoring capitalization. A match confirms the file matches this release. Keep your security checks enabled. If the values differ, leave the file unopened and <a href="https://github.com/Reliant2099/RipStream/issues">report the filename and version</a>.</p>
+      </details>
+      <details id="updates"><summary>Windows keeps showing “Retry update check”. How do I update?</summary>
+        <p>Windows 1.6.3 had a problem checking for updates. Download the <a href="#windows">current installer</a>, verify the file, close RipStream and run Setup. Keep your previous portable folder until you’ve tried the new copy. <a href="manual.html#setup">See repair and rollback steps</a>.</p>
+        <p>If the latest build still fails, check your connection to GitHub and try <strong>Check for updates</strong> again. You can compare versions on this page while the check is unavailable.</p>
+      </details>
+      <details id="license"><summary>What do I need to include if I share my own build?</summary>
+        <p>RipStream’s original software uses <a href="https://github.com/Reliant2099/RipStream/blob/master/LICENSE">GNU GPL version 3 only</a>. Keep the license and notices, mark and date your changes, license covered derivatives under GPL v3 and provide the corresponding source as required. Third-party components retain their own licenses.</p>
+        <p>To share an official download, select the device above and use <strong>Share</strong>. Each device tab links to the matching source.</p>
+      </details>
+      <p class="support">Still stuck? <a href="https://github.com/Reliant2099/RipStream/issues/new">Report an issue</a> with your device, app version, steps and error message. Remove personal links, file paths and account details first. <a href="https://github.com/Reliant2099/RipStream/blob/master/CONTRIBUTING.md">Contribution guide</a></p>
     </section>
   </main>
   <footer class="wrap"><a class="brand" href="#top"><img src="logo.png" alt="" width="30" height="30">RipStream</a><a class="more" href="https://github.com/Reliant2099/RipStream">View on GitHub<svg aria-hidden="true"><use href="#arrow"/></svg></a></footer>

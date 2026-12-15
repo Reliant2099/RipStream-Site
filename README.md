@@ -1,8 +1,10 @@
-# [![RipStream — Download social videos](ripstream.png)](https://reliant2099.github.io/RipStream-Site/)
+# [![RipStream — Back up videos from six sites. No ads or adware.](ripstream.png)](https://reliant2099.github.io/RipStream-Site/)
 
-**RipStream** downloads videos or just the audio from YouTube, Facebook, Instagram, TikTok, X (Twitter), and Vimeo. Paste a public video link on Windows or Android to keep an offline backup, add a clip to a slideshow, or save an audio track for your next production.
+**Back up videos from YouTube, Facebook, Instagram, TikTok, X (Twitter) and Vimeo.** Save MP4 video or MP3 audio on Windows and Android. RipStream converts on your device, with **no ads, adware or pop-up offers**.
 
-[See RipStream in action](https://reliant2099.github.io/RipStream-Site/) or [explore the source on GitHub](https://github.com/Reliant2099/RipStream).
+Save one post, or preview a YouTube playlist and select the episodes you want. Run the same backup later to pick up new titles. [Compare backup options](https://reliant2099.github.io/RipStream-Site/#backups) · [Check a download](https://reliant2099.github.io/RipStream-Site/#safety)
+
+[Product page](https://reliant2099.github.io/RipStream-Site/) · [FAQ](https://reliant2099.github.io/RipStream-Site/#faq) · [Searchable manual](https://reliant2099.github.io/RipStream-Site/manual.html) · [PDF](https://reliant2099.github.io/RipStream-Site/RipStream-User-Manual.pdf) · [Source](https://github.com/Reliant2099/RipStream)
 
 ## Choose your device
 

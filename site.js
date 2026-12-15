@@ -5,11 +5,11 @@ const builds = [
     "id": "windows",
     "name": "Windows",
     "title": "RipStream for Windows",
-    "description": "After a successful download, the link clears so you can paste another one. If you stop or a download fails, the link stays available for retry.",
+    "description": "Back up videos and playlists, trim a clip or save MP3 audio. A successful download clears the link for your next paste. Stopped and failed downloads keep it for retry.",
     "steps": [
       "Verify the EXE before running it. This preview is unsigned and requires .NET Framework 4.8. Keep your previous copy until you’ve tried the new one.",
       "Close RipStream and open <strong>RipStream-Setup-1.6.5-x64.exe</strong>. Review the tool downloads (up to 188 MB from their publishers), then choose <strong>Install</strong> while connected to the internet.",
-      "Open <strong>RipStream</strong> from Start. Try the included sample or paste a video link. Press <strong>F1</strong> to enable browser links."
+      "Open <strong>RipStream</strong> from Start. Choose <strong>From link → Paste</strong>, then <strong>Download MP4</strong> or <strong>Download MP3</strong>. Try <a href=\"manual.html#first\">the offline sample</a> under <strong>From file</strong>."
     ],
     "format": "EXE",
     "version": "1.6.5 · Windows 10/11 x64 · 5.6 MB",
@@ -146,17 +146,21 @@ function followLink() {
   if (index >= 0) {
     choose(index, false);
     $("#downloads").scrollIntoView();
-  } else if (hash === "access" || hash === "checksums" || hash === "license") {
-    const details = document.getElementById(hash);
-    details.open = true;
-    details.scrollIntoView();
+  } else {
+    const answer = document.getElementById(hash);
+    if (answer?.matches("#faq details")) {
+      answer.open = true;
+      answer.scrollIntoView();
+    }
   }
 }
 choose(0, false);
 followLink();
 window.addEventListener("hashchange", followLink);
-for (const link of document.querySelectorAll('a[href="#access"], a[href="#checksums"], a[href="#license"]')) {
-  link.onclick = () => { document.querySelector(link.hash).open = true; };
+for (const link of document.querySelectorAll('a[href^="#"]')) {
+  link.addEventListener("click", () => {
+    if (link.hash === location.hash) followLink();
+  });
 }
 
 let clearMessage;
@@ -173,15 +177,16 @@ async function copy(text, message) {
 
 $("#share").onclick = () => {
   const device = builds[selected].id;
-  const fragment = location.hash === "#" + device ? "#" + device : "";
+  const answer = document.getElementById(location.hash.slice(1));
+  const fragment = location.hash === "#" + device || answer?.matches("#faq details[open]") ? location.hash : "";
   copy("https://reliant2099.github.io/RipStream-Site/" + fragment, "Public page link copied");
 };
 $("#copy").onclick = () => copy(builds[selected].sha256, "SHA-256 copied");
 
 const gallery = [
-  ["Windows", "windows.png?v=165", "Video link field with MP4 video selected and MP3 audio available"],
-  ["Android", "android.png", "Paste a public video link and choose Video or Audio on Android"],
-  ["Browser extension", "popup.png", "Choose the current video or its playlist"],
+  ["Windows", "windows.png?v=165", "From link selected with Download MP4 ready and MP3 audio available"],
+  ["Android", "android.png?v=052", "Paste a public video link and choose Video or Audio on Android"],
+  ["Browser extension", "popup.png?v=111", "Choose the current video or its playlist"],
   ["Linux preview", "linux.png", "GTK converter with local file and MP3 or MP4 export"]
 ];
 let current = 0;
