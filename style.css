@@ -23,11 +23,11 @@ svg {width:1.3em; height:1.3em; flex:none; fill:currentColor}
 h1, h2, h3 {text-wrap:balance; line-height:1.15; font-weight:700; letter-spacing:-.035em}
 h2 {font-size:clamp(32px,3.3vw,42px)}
 h3 {font-size:clamp(26px,2.9vw,34px)}
-nav, .brand, .actions, .cta, .outline, .invite, .section-head, .more,
+nav, .brand, .actions, .cta, .outline, .source, .section-head, .more,
 footer, .gallery-head, .gallery-controls, .gallery-controls button {
   display:flex; align-items:center;
 }
-nav a, .brand, .cta, .more, .invite {text-decoration:none}
+nav a, .brand, .cta, .more, .source {text-decoration:none}
 header {background:var(--hero)}
 nav {min-height:clamp(70px,6.4vw,84px); gap:clamp(24px,3.2vw,44px); font-weight:600; border-bottom:1px solid var(--rule)}
 .brand {margin-right:auto; gap:11px; font-size:clamp(28px,2.9vw,36px); line-height:1; font-weight:740; letter-spacing:-.045em}
@@ -58,8 +58,8 @@ h1 span {color:var(--mint)}
 }
 .intro p {font-size:clamp(17px,1.78vw,23px); max-width:94%; color:#d2dced; margin:1em 0 1.3em; line-height:1.45; letter-spacing:-.01em; text-wrap:balance}
 .actions {gap:clamp(12px,1.5vw,20px)}
-.invite {gap:.55em; font-size:clamp(14px,1.28vw,16px); color:var(--muted); width:fit-content; margin-top:1.15em}
-.invite:hover, .more:hover {text-decoration:underline}
+.source {gap:.55em; font-size:clamp(14px,1.28vw,16px); color:var(--muted); width:fit-content; margin-top:1.15em}
+.source:hover, .more:hover {text-decoration:underline}
 .showcase {position:relative; aspect-ratio:1.34; transform:translateY(5%)}
 .desktop, .phone {
   position:absolute; background:#14181e; box-shadow:0 20px 34px #0009,0 4px 12px #0006; border:1px solid #717d8a;
@@ -147,7 +147,7 @@ body:has(dialog[open]) {overflow:hidden}
   .intro {padding-bottom:20%}
   .intro p {font-size:17px; margin:16px 0 22px}
   .actions > * {font-size:15px; padding:.85em .8em; gap:7px}
-  .invite {font-size:13px}
+  .source {font-size:13px}
   [role=tab] {gap:8px; font-size:15px}
   #setup {padding-left:6%}
   .platform {padding-right:6%}
@@ -162,7 +162,7 @@ body:has(dialog[open]) {overflow:hidden}
   .intro p {max-width:21em; margin:16px auto 22px; font-size:17px}
   .actions {justify-content:center; gap:14px}
   .actions > * {font-size:16px; padding-inline:1em}
-  .invite {margin:14px auto 0; font-size:14px}
+  .source {margin:14px auto 0; font-size:14px}
   .showcase {transform:none; isolation:isolate; width:min(98%,460px); margin-block:9% 12%}
   .showcase::before {
     content:""; position:absolute; z-index:-1; inset:-17% auto -19% 50%; transform:translateX(-50%);
@@ -197,7 +197,7 @@ body:has(dialog[open]) {overflow:hidden}
   nav .brand {font-size:22px}
   .actions {gap:10px}
   .actions > * {font-size:14px; padding:12px .8em}
-  .invite {font-size:13px}
+  .source {font-size:13px}
   .section-head .more {font-size:13px}
   footer, .gallery-controls {font-size:13px}
 }

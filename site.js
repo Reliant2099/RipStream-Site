@@ -1,29 +1,27 @@
 "use strict";
 
-// The files are private GitHub assets. Only the release metadata belongs here.
-const release = "https://github.com/Reliant2099/RipStream-Testers/releases/download/preview-1/";
+const release = "https://github.com/Reliant2099/RipStream/releases/download/";
 const builds = [
   {
     "id": "windows",
     "name": "Windows",
-    "version": "1.6.1 · Windows 10 or 11 x64 · 166 MB",
+    "guide": "https://github.com/Reliant2099/RipStream/blob/master/Source/Windows/README.md",
+    "requirements": "Windows 10 or 11 x64 · .NET Framework 4.8",
     "title": "RipStream for Windows",
     "description": "Back up your YouTube uploads, add a Reel to a slideshow, or pull the audio from an interview for your next production.",
-    "format": "ZIP",
     "steps": [
-      "Extract the entire ZIP to a new folder. Keep the tools and DLLs with the app.",
-      "Close other copies and open <strong>RipStream.exe</strong>. This unsigned build needs .NET Framework 4.8.",
-      "Under <strong>Video link</strong>, paste a link to a video you own or have permission to save. Choose <strong>MP4</strong> for video or <strong>MP3</strong> for audio, then click <strong>Convert</strong>."
-    ],
-    "filename": "RipStream-Windows-x64-2026-12-14-r3.zip",
-    "sha256": "ba483c7eaa3f5733cde97098237c439a353c5922947349912c4f78bd151bf20c"
+      "Clone the <a href=\"https://github.com/Reliant2099/RipStream\">RipStream repository</a> to a short path on your Windows PC.",
+      "Open PowerShell in <code>Source/Windows</code> and run <code>.\\build.ps1</code>. The media tools are separate from the source code.",
+      "Follow the Windows guide to set up the tools and test a sample before opening <strong>RipStream.exe</strong>."
+    ]
   },
   {
     "id": "macos",
     "name": "macOS",
+    "tag": "macos-0.2.1",
     "version": "0.2.1 · macOS 13+ · Apple silicon and Intel · 572 KB",
     "title": "RipStream for Mac",
-    "description": "Turn a local recording into M4A audio or an MP4 video. Export to a new filename to keep the original.",
+    "description": "Export a recording on your Mac as M4A audio or MP4 video. This preview works with local files only.",
     "format": "DMG",
     "steps": [
       "Open the DMG and drag <strong>RipStream</strong> to <strong>Applications</strong>. Eject the disk image.",
@@ -36,24 +34,23 @@ const builds = [
   {
     "id": "android",
     "name": "Android",
-    "version": "0.4 · Android 10+ · ARM64 · 54 MB",
+    "guide": "https://github.com/Reliant2099/RipStream/blob/master/Source/Android/README.md",
+    "requirements": "Android 10+ · ARM64",
     "title": "RipStream for Android",
-    "description": "Share a public video link with RipStream to watch offline or listen on the go. You can also import your own videos under My uploads. Requires a fresh install.",
-    "format": "APK",
+    "description": "Share a public video link with RipStream to watch offline or listen on the go. You can also import your own videos under My uploads.",
     "steps": [
-      "Open the APK in <strong>Files</strong> and tap <strong>Install</strong>. Keep Play Protect on. Allow installs from Files only for this installation.",
-      "This test signature differs from 0.3. If there’s a conflict, keep the old app to protect its history.",
-      "Paste a public link under <strong>One video</strong>. Choose <strong>Video</strong> or <strong>Audio</strong> and download to <strong>Downloads → RipStream</strong>. Some 16 KB page-size devices may have trouble converting."
-    ],
-    "filename": "RipStream-Android-0.4-arm64.apk",
-    "sha256": "58c9394f85e5dc8193b32b6771d0dba1285e9684ebb976d6763b27b5651385d7"
+      "On a 64-bit Windows PC, clone the <a href=\"https://github.com/Reliant2099/RipStream\">RipStream repository</a>. Install OpenJDK 17 and set <code>JAVA_HOME</code>.",
+      "Open PowerShell in <code>Source/Android</code> and run <code>.\\pack\\Build.ps1 -Unsigned</code>.",
+      "Run the checks in the Android guide. The unsigned APK is for verification only. Installing on a phone requires a signed build."
+    ]
   },
   {
     "id": "extension",
     "name": "Extension",
+    "tag": "browser-1.1.0",
     "version": "1.1.0 · Requires RipStream for Windows · 48 KB",
     "title": "Open in RipStream",
-    "description": "Send a video or playlist straight from Brave, Chrome, Edge, or Firefox to RipStream for Windows. Review the link before you download. The Windows ZIP includes this extension.",
+    "description": "Send a video or playlist from Brave, Chrome, Edge, or Firefox to RipStream for Windows. Review the link before you download.",
     "format": "ZIP",
     "steps": [
       "In RipStream for Windows, press <strong>F1</strong> and enable browser links. Extract the ZIP to a permanent folder.",
@@ -66,6 +63,7 @@ const builds = [
   {
     "id": "linux",
     "name": "Linux",
+    "tag": "linux-0.1.0",
     "version": "0.1.0 · Ubuntu 24.04 LTS · x86-64 · 16 KB",
     "title": "RipStream for Linux",
     "description": "Convert a local recording to MP3 audio or MP4 video with a native GTK desktop app. This preview uses FFmpeg.",
@@ -114,11 +112,16 @@ function choose(index, updateURL = true) {
   $("#panel").setAttribute("aria-labelledby", tabs[index].id);
   $("#title").textContent = build.title;
   $("#description").textContent = build.description;
-  $("#version").textContent = (build.badge ? build.badge + " · " : "") + "Version " + build.version;
-  $("#download").href = release + build.filename;
-  $("#download span").textContent = "Download " + build.format;
-  $("#hash").textContent = build.sha256;
+  const sourceOnly = Boolean(build.guide);
+  $("#version").textContent = sourceOnly ? "Source only · " + build.requirements :
+    (build.badge ? build.badge + " · " : "") + "Version " + build.version;
+  $("#download").href = build.guide || release + build.tag + "/" + build.filename;
+  $("#download use").setAttribute("href", sourceOnly ? "#arrow" : "#save");
+  $("#download span").textContent = sourceOnly ? "View build guide" : "Download " + build.format;
+  $("#hash").textContent = build.sha256 || "";
   $(".verify").open = false;
+  $(".verify").hidden = sourceOnly;
+  $("#setup h3").textContent = sourceOnly ? "Build from source" : "Setup";
   $("#setup ol").innerHTML = build.steps.map(text => "<li><div>" + text + "</div></li>").join("");
   if (updateURL) history.replaceState(null, "", "#" + build.id);
 }
