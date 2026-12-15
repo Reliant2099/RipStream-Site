@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d1116">
+  <meta name="description" content="RipStream converts recordings to video and audio. Explore Windows, Mac, Android and Linux builds, get the browser extension or test the Docker companion. Private beta downloads.">
+  <meta property="og:title" content="RipStream · Your media. Your format.">
+  <meta property="og:description" content="See the apps and find the right build for your device. Downloads are available to invited testers.">
+  <meta property="og:image" content="https://reliant2099.github.io/RipStream-Site/windows.png">
+  <meta name="referrer" content="no-referrer">
+  <title>RipStream · Media converter</title>
+  <link rel="icon" href="logo.png">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="site.js"></script>
+</head>
+<body id="top">
+  <svg aria-hidden="true" width="0" height="0" style="position:absolute" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="save" viewBox="0 0 24 24"><path d="M12 2v15m-6-6 6 6 6-6M3 21h18" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="share-icon" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="5" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8 10.5 7-4m-7 7 7 4"/></g></symbol>
+    <symbol id="lock" viewBox="0 0 24 24"><g stroke="currentColor" stroke-width="2" fill="none"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 4v3"/></g></symbol>
+    <symbol id="icon-windows" viewBox="0 0 24 24"><path d="M1 4.4 10 3v8.2H1zm10.5-1.6L23 1v10.2H11.5zM1 12.7h9V21l-9-1.5zm10.5 0H23V23l-11.5-1.8z"/></symbol>
+    <symbol id="icon-macos" viewBox="0 0 24 24"><path d="M16.9.5c.1 2.9-2.1 5.4-4.9 5.4C11.8 3.3 14.4.8 16.9.5Zm3.9 7.7c-3.8 2.2-3.4 7.1.7 8.8-1.2 3.3-3.7 7.3-6.1 6.2-2.4-1.1-3.8-1.1-6.2 0-3.1 1.5-7-5.8-7-10.5 0-4.5 3.7-8.5 8.3-6.4 1.4.7 1.9.7 3.5 0 2.4-1.1 5.2-.6 6.8 1.9Z"/></symbol>
+    <symbol id="icon-android" viewBox="0 0 24 24"><path d="m7.2 1 .9-.5 1.6 2.6c1.5-.5 3.1-.5 4.6 0L16 .5l.9.5-1.5 2.5A6.6 6.6 0 0 1 19 9H5a6.7 6.7 0 0 1 3.6-5.5Z"/><path fill="var(--bg)" d="M8 6h1.6v1.5H8zm6.4 0H16v1.5h-1.6z"/><path d="M5 10h14v8a1 1 0 0 1-1 1h-1.5v3a1.5 1.5 0 1 1-3 0v-3h-3v3a1.5 1.5 0 1 1-3 0v-3H6a1 1 0 0 1-1-1z"/><rect x="1" y="9.6" height="8.4" width="3" rx="1.5"/><rect x="20" y="9.6" height="8.4" width="3" rx="1.5"/></symbol>
+    <symbol id="icon-extension" viewBox="0 0 24 24"><path d="M4 4h5V3a3 3 0 1 1 6 0v1h4a1 1 0 0 1 1 1v4h1a3 3 0 1 1 0 6h-1v5a1 1 0 0 1-1 1h-5v-1a3 3 0 1 0-6 0v1H4a1 1 0 0 1-1-1v-5h1a3 3 0 1 0 0-6H3V5a1 1 0 0 1 1-1Z"/></symbol>
+    <symbol id="icon-linux" viewBox="0 0 24 24"><g stroke="currentColor" fill="none" stroke-linejoin="round" stroke-width="1.45"><path d="M5 17C2 13 8 11 8 6.5 7.6 2.7 9.3 1 12 1s4.4 1.7 4 5.5c0 4.5 6 6.5 3 10.5m-10 4q3 1 6 0"/><path d="M6 16c-2 0-1.4 1.9-3 2.4l-1 2.9L9.3 23C11 21.5 7.4 16 6 16Zm12 0c2 0 1.4 1.9 3 2.4l1 2.9-7.3 1.7C13 21.5 16.6 16 18 16ZM10 5v1.4M14 5v1.4M9.5 8 12 7l2.5 1-2.5 1.6z"/></g><path d="M8 16q1-6 4-5t4 5l-2 4h-4Z"/></symbol>
+    <symbol id="icon-docker" viewBox="0 0 30 24"><path d="M1 12h17c2 0 3-.2 4.2-.9-.9-1.5-.9-3.7 0-5.2 2.2.9 3.3 2.4 3.5 3.8 1.6-.3 2.9-.1 4.3.5-1.1 2.3-3 3.2-5.7 3.1C21.1 22.8 4.3 26.5 1 12Zm1-3.8h3v3H2zm4 0h3v3H6zm4 0h3v3h-3zm4 0h3v3h-3zm4 0h3v3h-3zM6 4.5h3v3H6zm4 0h3v3h-3zm4 0h3v3h-3zM14 .8h3v3h-3z"/><circle fill="var(--bg)" cx="6.5" cy="15.4" r=".92"/></symbol>
+  </svg>
+  <header><nav class="wrap" aria-label="Main">
+    <a class="brand" href="#top"><img src="logo.png" width="44" height="44" alt="">RipStream</a>
+    <a href="#downloads">Downloads</a><a href="#setup">Setup</a><a href="#faq">FAQ</a>
+    <button id="share" title="Copy a link to this page"><svg aria-hidden="true"><use href="#share-icon"/></svg>Share</button>
+  </nav></header>
+  <div class="page">
+  <main class="wrap">
+    <section class="hero">
+      <div class="intro">
+        <h1>Your media.<br><span>Your format.</span></h1>
+        <p>Convert a recording, trim a clip or save the audio. Choose your device to get started.</p>
+        <div class="actions"><a id="get" class="cta" href="#downloads"><svg aria-hidden="true"><use href="#save"/></svg>Get RipStream</a>
+        <button class="link" id="screens" aria-haspopup="dialog">See the app</button></div>
+      </div>
+      <div class="showcase">
+        <svg id="wave" viewBox="0 0 1000 500" aria-hidden="true"></svg>
+        <img class="desktop" src="windows.png" alt="RipStream on Windows with MP4 and MP3 options" width="1452" height="1468">
+        <div class="phone"><img src="android.png" alt="RipStream for Android" width="1031" height="2236"></div>
+      </div>
+    </section>
+    <section id="downloads">
+      <h2>Downloads</h2>
+      <noscript>JavaScript is needed for the device picker. <a href="https://github.com/Reliant2099/RipStream-Testers">Open the private tester guide.</a></noscript>
+      <div id="tabs" role="tablist" aria-label="Platforms"></div>
+      <div id="panel" role="tabpanel" tabindex="0">
+        <div class="platform">
+          <h3><svg aria-hidden="true"><use id="platform-icon"/></svg><span id="title"></span></h3>
+          <p id="description"></p>
+          <p id="version"></p>
+          <a id="download" class="cta"><svg aria-hidden="true"><use href="#save"/></svg><span></span></a>
+          <div class="invite"><svg aria-hidden="true"><use href="#lock"/></svg><a href="#access">GitHub invitation required</a></div>
+          <details class="verify">
+            <summary>Verify this file</summary>
+            <p>Before opening the download, compare its SHA-256 to this value. Stop if they differ.</p>
+            <code id="hash"></code>
+            <button id="copy" class="link">Copy SHA-256</button>
+            <a href="#checksums">How to check</a>
+          </details>
+        </div>
+        <div id="setup"><h3>Setup</h3><ol></ol></div>
+      </div>
+    </section>
+    <section id="faq">
+      <h2>FAQ</h2>
+      <details id="access"><summary>How do I get access? Why does GitHub show a 404?</summary>
+        <p>Ask the person who sent you this page for an invitation to RipStream-Testers. Give them your GitHub username. Accept the invitation, then sign in to that account in the browser you use for downloads. A 404 often means GitHub can’t confirm access.</p>
+        <p>You can share this page with friends. Please keep the downloads private.</p>
+      </details>
+      <details id="checksums"><summary>How do I check a download?</summary>
+        <p>Choose your platform above and open <strong>Verify this file</strong>. In the download folder, run the command for your computer with the actual filename in place of <strong>FILENAME</strong>. You can check an APK on a computer before transferring it to a phone.</p>
+        <p>Windows PowerShell <code>Get-FileHash -Algorithm SHA256 ".\FILENAME"</code><br>Mac <code>shasum -a 256 "./FILENAME"</code><br>Linux <code>sha256sum "./FILENAME"</code></p>
+        <p>Compare all 64 characters, ignoring capitalization. If anything differs, leave the file unopened and tell the person who invited you.</p>
+      </details>
+      <details><summary>What can I do with my recordings?</summary>
+        <p>Use recordings you own or have permission to save. Windows offers local conversion, trimming and batch tools. Mac and Linux work with local files. Android can import your own uploads. The extension hands links to Windows. Site restrictions can limit online features. Automatic Spotify and Apple Music playlist imports are on hold.</p>
+      </details>
+      <details><summary>How does Jellyfin fit in?</summary>
+        <p>On Windows, <strong>Keep in Jellyfin</strong> copies a local file to a folder you choose. Give Jellyfin read access and scan that folder. The separate experimental Docker worker can save authorized public uploads to a local library. Neither option installs Jellyfin or streams through a relay.</p>
+      </details>
+      <details><summary>Where do I get updates?</summary>
+        <p>Windows, Mac and Android check GitHub at startup, usually once a day. The update button currently opens the developer’s private release page. Testers should bookmark this page for downloads on every platform. Install each update manually.</p>
+      </details>
+      <details><summary>How do I report a problem?</summary>
+        <p><a href="https://github.com/Reliant2099/RipStream-Testers/issues/new">Open a tester issue</a> with your device, operating system, app version and the steps to reproduce it. Other invited testers can read your report. Keep recordings, personal links, usernames, local paths and logs out of it.</p>
+      </details>
+    </section>
+  </main>
+  </div>
+  <footer class="wrap"><a class="brand" href="#top"><img src="logo.png" alt="" width="30" height="30">RipStream</a><a href="https://github.com/Reliant2099/RipStream-Testers/issues/new">Tester feedback ↗</a></footer>
+  <dialog aria-labelledby="caption">
+    <div class="gallery-head"><h3 id="caption" aria-live="polite"></h3><button id="close" autofocus aria-label="Close gallery">×</button></div>
+    <img id="slide" alt="">
+    <div class="gallery-controls"><button id="previous">← Previous</button><span id="counter"></span><button id="next">Next →</button></div>
+  </dialog>
+  <div id="status" role="status"></div>
+</body>
+</html>
