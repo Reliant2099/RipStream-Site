@@ -1,23 +1,22 @@
 "use strict";
-
 const release = "https://github.com/Reliant2099/RipStream/releases/download/";
 const builds = [
   {
     "id": "windows",
     "name": "Windows",
     "title": "RipStream for Windows",
-    "description": "This update fixes failed update checks in 1.6.3. The setup wizard downloads up to 188 MB of media tools from their publishers during installation.",
+    "description": "After a successful download, the link clears so you can paste another one. If you stop or a download fails, the link stays available for retry.",
     "steps": [
       "Verify the EXE before running it. This preview is unsigned and requires .NET Framework 4.8. Keep your previous copy until you’ve tried the new one.",
-      "Close RipStream and open <strong>RipStream-Setup-1.6.4-x64.exe</strong>. Review the tool downloads, then choose <strong>Install</strong> while connected to the internet.",
+      "Close RipStream and open <strong>RipStream-Setup-1.6.5-x64.exe</strong>. Review the tool downloads (up to 188 MB from their publishers), then choose <strong>Install</strong> while connected to the internet.",
       "Open <strong>RipStream</strong> from Start. Try the included sample or paste a video link. Press <strong>F1</strong> to enable browser links."
     ],
     "format": "EXE",
-    "version": "1.6.4 · Windows 10/11 x64 · 5.8 MB",
+    "version": "1.6.5 · Windows 10/11 x64 · 5.6 MB",
     "badge": "Preview",
-    "tag": "windows-2026.12.15-r2",
-    "filename": "RipStream-Setup-1.6.4-x64.exe",
-    "sha256": "a543784fd22e898fed0a7f54590112eb7721279624ebdb510e38b2d14c271a4c"
+    "tag": "windows-2026.12.15-r3",
+    "filename": "RipStream-Setup-1.6.5-x64.exe",
+    "sha256": "340032c95863fdddefe90cf1e2c516e7849db9dcc0ef8ba6a2ca0884c451325a"
   },
   {
     "id": "macos",
@@ -180,7 +179,7 @@ $("#share").onclick = () => {
 $("#copy").onclick = () => copy(builds[selected].sha256, "SHA-256 copied");
 
 const gallery = [
-  ["Windows", "windows.png", "Video link field with MP4 video selected and MP3 audio available"],
+  ["Windows", "windows.png?v=165", "Video link field with MP4 video selected and MP3 audio available"],
   ["Android", "android.png", "Paste a public video link and choose Video or Audio on Android"],
   ["Browser extension", "popup.png", "Choose the current video or its playlist"],
   ["Linux preview", "linux.png", "GTK converter with local file and MP3 or MP4 export"]
