@@ -5,18 +5,18 @@ const builds = [
     "id": "windows",
     "name": "Windows",
     "title": "RipStream for Windows",
-    "description": "Back up videos and playlists, trim a clip or save MP3 audio. A successful download clears the link for your next paste. Stopped and failed downloads keep it for retry.",
+    "description": "Back up videos and playlists, trim a clip or save MP3 audio. Open the new offline user manual or its printable PDF from Start.",
     "steps": [
       "Verify the EXE before running it. This preview is unsigned and requires .NET Framework 4.8. Keep your previous copy until you’ve tried the new one.",
-      "Close RipStream and open <strong>RipStream-Setup-1.6.5-x64.exe</strong>. Review the tool downloads (up to 188 MB from their publishers), then choose <strong>Install</strong> while connected to the internet.",
+      "Close RipStream and open <strong>RipStream-Setup-1.6.6-x64.exe</strong>. Review the tool downloads (up to 188 MB from their publishers), then choose <strong>Install</strong> while connected to the internet.",
       "Open <strong>RipStream</strong> from Start. Choose <strong>From link → Paste</strong>, then <strong>Download MP4</strong> or <strong>Download MP3</strong>. Try <a href=\"manual.html#first\">the offline sample</a> under <strong>From file</strong>."
     ],
     "format": "EXE",
-    "version": "1.6.5 · Windows 10/11 x64 · 5.6 MB",
+    "version": "1.6.6 · Windows 10/11 x64 · 5.9 MB",
     "badge": "Preview",
-    "tag": "windows-2026.12.15-r3",
-    "filename": "RipStream-Setup-1.6.5-x64.exe",
-    "sha256": "340032c95863fdddefe90cf1e2c516e7849db9dcc0ef8ba6a2ca0884c451325a"
+    "tag": "windows-2026.12.15-r4",
+    "filename": "RipStream-Setup-1.6.6-x64.exe",
+    "sha256": "6ef24850ac841673bdd6fea8b65ef9381c161134262dc608124f26e076e33e27"
   },
   {
     "id": "macos",
@@ -38,18 +38,18 @@ const builds = [
     "id": "android",
     "name": "Android",
     "title": "RipStream for Android",
-    "description": "Share a public video from an app or paste a link. RipStream helps you find the right Reel link and clears the field after each successful single download.",
+    "description": "Share a public video or paste a link. Open About RipStream → User manual for offline help with Reels, backups and imports. Tap Save PDF to keep a copy.",
     "steps": [
       "Download the signed APK on your Android phone. Check its SHA-256 before opening it in <strong>Files</strong>.",
       "Choose <strong>Install</strong> or <strong>Update</strong> over a matching 0.4 or 0.5 beta. If the signatures conflict, keep your existing app and its history.",
       "Share a public video link with RipStream. Choose <strong>Video</strong> or <strong>Audio</strong> and start the download. Find the result in <strong>Downloads/RipStream</strong>."
     ],
-    "tag": "android-0.5.2",
+    "tag": "android-0.5.3",
     "format": "APK",
     "badge": "Preview",
-    "version": "0.5.2 · Android 10+ · ARM64 · 28.6 MB",
-    "filename": "RipStream-Android-0.5.2-arm64.apk",
-    "sha256": "de4fe75b838cbfc9a766fc5c3acce70c914a5aebae127a4c56e022ce3fe9c111"
+    "version": "0.5.3 · Android 10+ · ARM64 · 31.6 MB",
+    "filename": "RipStream-Android-0.5.3-arm64.apk",
+    "sha256": "2d37e23440b8a80de62330e6f8c3c7952935a3e7a994e69170b0beb8b626ee3e"
   },
   {
     "id": "extension",
