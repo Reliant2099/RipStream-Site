@@ -39,18 +39,18 @@ const builds = [
     "id": "android",
     "name": "Android",
     "title": "RipStream for Android",
-    "description": "Share a public video link with RipStream to watch offline or listen on the go. You can also import your own videos under My uploads.",
+    "description": "Share a public video from an app or paste a link. RipStream helps you find the right Reel link and clears the field after each successful single download.",
     "steps": [
       "Download the signed APK on your Android phone. Check its SHA-256 before opening it in <strong>Files</strong>.",
       "Choose <strong>Install</strong> or <strong>Update</strong> over a matching 0.4 or 0.5 beta. If the signatures conflict, keep your existing app and its history.",
       "Share a public video link with RipStream. Choose <strong>Video</strong> or <strong>Audio</strong> and start the download. Find the result in <strong>Downloads/RipStream</strong>."
     ],
-    "tag": "android-0.5.1",
+    "tag": "android-0.5.2",
     "format": "APK",
     "badge": "Preview",
-    "version": "0.5.1 · Android 10+ · ARM64 · 28.6 MB",
-    "filename": "RipStream-Android-0.5.1-arm64.apk",
-    "sha256": "56b5ae61a71ef0043624e10f3f371373cc2bdb10cf958ed49c9d10ab28d3f483"
+    "version": "0.5.2 · Android 10+ · ARM64 · 28.6 MB",
+    "filename": "RipStream-Android-0.5.2-arm64.apk",
+    "sha256": "de4fe75b838cbfc9a766fc5c3acce70c914a5aebae127a4c56e022ce3fe9c111"
   },
   {
     "id": "extension",
